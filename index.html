@@ -1,0 +1,441 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Тон дела — тренажёр руководителя</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff 15%,#f0f5ff 75%,#fff);min-height:100vh;color:#191c25;font:16px/1.45 "Avenir Next","Trebuchet MS",system-ui,sans-serif}main,header,footer{width:min(1120px,92%);margin:auto}header,footer,.row,.brand,button,.stat{display:flex;align-items:center;gap:12px}header,footer,.row{justify-content:space-between}header{height:88px;border-bottom:1px solid #d6d5cf}.brand{font-size:25px;font-weight:900;letter-spacing:-1.3px}.logo{background:#334ff5;padding:10px;border-radius:13px 13px 13px 2px;display:flex;gap:4px;align-items:center;height:39px}.logo i{width:4px;height:10px;background:white;border-radius:5px}.logo i:nth-child(2){height:21px}button{font:inherit;font-weight:600;cursor:pointer;color:inherit;background:transparent;border:0;padding:10px;border-radius:14px;text-align:left}button:hover{background:#e8e9ee}button:focus-visible,summary:focus-visible{outline:3px solid #f59344}header button span,.letter{border:1px solid #cccdd2;border-radius:50%;width:25px;height:25px;display:grid;place-items:center;flex:none}main{padding:34px 0}.meta{display:flex;gap:16px;align-items:center;font-size:14px;font-weight:bold}.steps{display:flex;gap:5px}.steps i{background:#dedfdc;height:7px;width:29px;border-radius:8px}.steps .on{background:#334ff5}.stat{gap:8px;font-size:15px}.stat b{font-size:17px}.stats{display:flex;gap:28px}.grid{display:grid;grid-template-columns:46% 1fr;gap:5%;margin-top:30px;align-items:center}.scene{position:relative;background:#b9ceff;overflow:hidden;border-radius:28px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch}.scene svg{width:100%;display:block;margin-top:auto}.bubble{position:relative;background:white;border-radius:19px;padding:21px 24px;margin:26px 26px 0;z-index:1;font-size:21px;line-height:1.32;letter-spacing:-.4px}.bubble:after{content:'';position:absolute;bottom:-17px;left:25%;border:12px solid transparent;border-top:19px solid white;transform:skew(-22deg);border-bottom:0}.bubble small{display:block;color:#45548a;font-size:14px;letter-spacing:0;font-weight:bold;margin-bottom:8px}.copy{padding:8px 0}.tag{color:#334ff5;font-size:13px;font-weight:bold;letter-spacing:1.4px;text-transform:uppercase}h1{font-family:Georgia,serif;font-size:clamp(34px,3.8vw,54px);line-height:1.02;letter-spacing:-.04em;margin:15px 0}p{color:#545867;margin:12px 0 24px;font-size:18px}h3{font-size:18px;margin:22px 0 13px}.choice{width:100%;margin:10px 0 0;background:white;padding:16px 18px;font-weight:500;font-size:17px;line-height:1.36;gap:15px;border:1.5px solid #dededb;transition:.18s}.letter{border:0;background:#f0f1f5;width:34px;height:34px;font-weight:bold;font-size:15px}.choice:after{content:'↗';margin-left:auto;color:#818599;font-size:20px}@media(hover:hover){.choice:hover{background:#eef1ff;border-color:#334ff5;transform:translateX(4px)}.choice:hover .letter{background:#334ff5;color:white}}footer{border-top:1px solid #d6d5cf;padding:16px 0;color:#626673;font-size:14px}.primary{background:#334ff5;color:white;padding:16px 24px;justify-content:center}.primary:hover{background:#203ace}.note,details,dialog{background:white;border-radius:18px;padding:20px;border:1px solid #dededb}.note{margin:17px 0}.note p,details p{font-size:16px;margin:9px 0}.good{color:#087659}.bad{color:#b43e29}dialog{max-width:min(460px,94%);padding:30px}dialog::backdrop{background:#11173188}summary{cursor:pointer;font-weight:bold}details{margin:10px 0}.result{max-width:760px;margin:30px auto}.result h1{margin-top:24px}.actions{display:flex;gap:10px;flex-wrap:wrap}.enter{animation:appear .32s ease-out}@keyframes appear{from{opacity:.3;transform:translateY(7px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:800px){header{height:65px}.grid{display:block;margin-top:18px}.scene{display:block;border-radius:19px;min-height:180px}.scene svg{position:absolute;width:270px;left:-47px;bottom:-6px}.bubble{margin:14px 12px 18px 42%;padding:14px;font-size:16px}.bubble:after{left:-10px;bottom:25px;transform:rotate(90deg)}.bubble small{font-size:12px}.copy{padding:20px 0 0}main{padding:18px 0}.steps i{width:16px}.stats{gap:14px}.stat{font-size:13px;gap:4px}.stat b{font-size:14px}.meta{gap:6px;flex-direction:column;align-items:start;font-size:12px}.choice,p{font-size:16px}.choice{padding:12px;gap:10px}h1{margin:8px 0}p{margin:8px 0 14px}h3{margin:14px 0 9px}footer{font-size:12px}.brand{font-size:22px}.tag{font-size:11px}.row{flex-wrap:wrap}.choice:after{display:none}}
+
+body{padding-bottom:env(safe-area-inset-bottom)}button{touch-action:manipulation;min-height:44px}
+.scene{display:block;position:relative;min-height:530px;background:#d4def2}
+.portrait{position:absolute;inset:0;overflow:hidden}
+.bubble{position:absolute;bottom:18px;left:18px;right:18px;margin:0;padding:16px 19px;font-size:18px;background:#fffffff5;box-shadow:0 6px 24px #10214225;animation:speak .35s ease-out}
+.bubble:after{top:-13px;bottom:auto;border:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:14px solid #fffffff5}
+@keyframes speak{from{transform:translateY(12px);opacity:0}}
+@media(min-width:801px){.portrait{height:auto;aspect-ratio:1;bottom:auto}.scene{background:#dce5ff}.bubble{bottom:14px}.scene:before{content:'';position:absolute;inset:56% 0 0;background:linear-gradient(transparent,#dce5ff 75%);z-index:1}.bubble{z-index:2}}
+@media(max-width:800px){
+main,header,footer{width:min(94%,600px)}header{height:58px}.brand{font-size:20px}.logo{transform:scale(.85)}main{padding:12px 0}.grid{margin-top:12px}.scene{display:flex;flex-direction:row;align-items:center;min-height:150px;background:#e4eaff}.portrait{position:relative;flex:none;width:40%;aspect-ratio:1;border-radius:16px;margin-left:7px}.bubble{position:relative;inset:auto;margin:8px;padding:12px;font-size:15px;line-height:1.28;letter-spacing:0;border-radius:14px;box-shadow:none}.bubble:after{left:-10px;top:45%;transform:rotate(-90deg);border-width:0 8px 10px}.bubble small{margin-bottom:5px}.copy{padding-top:14px}h1{font-size:31px}.choice{margin-top:8px;line-height:1.32;padding:12px 10px}.letter{width:29px;height:29px}p{line-height:1.35}.actions{gap:4px}.primary{padding:13px 15px}.stat{gap:3px}.steps i{width:12px}.note{padding:14px}.stats{gap:10px}footer{gap:4px}footer button{white-space:nowrap}header button{font-size:14px;gap:6px}.row{gap:6px}
+}
+@media(max-width:360px){.stat{font-size:12px}.stats{gap:6px}.bubble{font-size:14px}.portrait{width:36%}.meta{font-size:11px}}
+
+.scene{background:linear-gradient(145deg,#c7d8ff,#ebf1ff)}
+.scene:before{display:none}
+.scene .portrait svg{display:block;width:100%;height:auto;position:static;margin:0}
+.portrait{background:#bacfff}
+.breath{transform-origin:210px 317px;animation:breathe var(--cycle) ease-in-out infinite}
+.head,.gesture{transform-origin:219px 179px}
+.head{animation:tilt 6.4s ease-in-out infinite}
+.blink{transform-origin:240px 117px;animation:blink 4.7s linear infinite}
+.look{animation:gaze 6.4s ease-in-out infinite}
+.brows{animation:lift 5.2s ease-in-out infinite}
+.hand{transform-origin:122px 320px;animation:type 4s ease-in-out infinite}
+.leaves{transform-origin:45px 270px;animation:sway 4.3s ease-in-out infinite}
+.yes .gesture{animation:nod .52s ease-in-out 2}
+.no .gesture{animation:shake .65s ease-in-out 2 forwards}
+.spark{transform-origin:340px 95px;animation:shine 1.8s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-3px) scaleY(1.014)}}
+@keyframes tilt{25%,42%{transform:rotate(5deg) translateY(3px)}65%,84%{transform:rotate(-4deg)}}
+@keyframes blink{0%,21%,25%,73%,77%,81%,85%,100%{transform:scaleY(1)}23%,75%,83%{transform:scaleY(.06)}}
+@keyframes gaze{0%,13%,58%,100%{transform:none}18%,46%{transform:translate(5px,5px)}64%,86%{transform:translate(-5px,0)}}
+@keyframes lift{0%,56%,82%,100%{transform:none}63%,72%{transform:translateY(-5px)}}
+@keyframes type{0%,10%,19%,29%,62%,72%,100%{transform:none}5%,15%,24%,67%{transform:rotate(-3deg)}}
+@keyframes sway{50%{transform:rotate(5deg)}}
+@keyframes nod{50%{transform:translateY(9px) rotate(6deg)}}
+@keyframes shake{25%{transform:translateX(-8px) rotate(-5deg)}75%{transform:translateX(6px) rotate(5deg)}100%{transform:translateY(4px)}}
+@keyframes shine{50%{transform:scale(.75) rotate(12deg);opacity:.5}}
+@media(min-width:801px){.scene{display:flex;flex-direction:column;justify-content:center;min-height:0}.portrait{position:relative;width:100%;aspect-ratio:auto;overflow:hidden}.scene .portrait svg{margin:-1% 0 -19%}.bubble{position:relative;inset:auto;order:2;margin:0 16px 16px}.portrait{order:1}}
+@media(prefers-reduced-motion:reduce){.portrait *{animation:none!important}}
+
+.picked{padding:15px 18px;border:2px solid var(--edge);background:var(--pale);color:#18232e;border-radius:16px;animation:highlight .34s ease-out;margin:14px 0;font-size:17px}
+.picked strong{display:block;color:var(--ink);font-size:15px;margin-bottom:5px}
+.g{--edge:#21a46d;--pale:#e2faee;--ink:#08643e}
+.y{--edge:#e7ad07;--pale:#fff4bb;--ink:#785000}
+.r{--edge:#e95454;--pale:#ffebeb;--ink:#a1202d}
+@keyframes highlight{from{transform:scale(.97);opacity:.45}}
+.bubble{--wait:.48s;animation:pop .38s both;transform-origin:25% 0}
+.bubble.ilya{--wait:.8s;animation:arrival .55s both}
+.typing{position:absolute;display:flex;gap:5px;animation:hideDots var(--wait) both}
+.typing i{background:#465deb;width:7px;height:7px;border-radius:50%;animation:hop .48s infinite alternate}
+.typing i:nth-child(2){animation-delay:.11s}.typing i:last-child{animation-delay:.22s}
+.speech{display:block;animation:reveal .3s var(--wait) both}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+@keyframes arrival{0%{opacity:0;transform:translateY(16px) scale(.8)}70%{transform:translateY(-3px) scale(1.025)}100%{transform:none;opacity:1}}
+@keyframes hop{50%{transform:translateY(5px)}}
+@keyframes hideDots{0%,78%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.steps i{width:20px}
+@media(max-width:800px){.steps{gap:3px}.steps i{width:8px}.picked{padding:12px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.typing{display:none}}
+
+body:not(.live) header button,body:not(.live) footer button,dialog:not([open]){display:none}
+.offline section{padding:18px 0 25px;border-top:1px solid #cad4e5;scroll-margin-top:6px}
+.offline .bubble{animation:none}
+.offline details{padding:0;overflow:hidden}
+.offline summary{padding:16px;font-weight:500;cursor:pointer}
+.offline details[open] summary{background:var(--pale);color:var(--ink);font-weight:bold}
+.offline details[open]{border:2px solid var(--edge)}
+.offline details:has(.g){--edge:#21a46d;--pale:#e2faee;--ink:#08643e}
+.offline details:has(.y){--edge:#e7ad07;--pale:#fff4bb;--ink:#785000}
+.offline details:has(.r){--edge:#e95454;--pale:#ffebeb;--ink:#a1202d}
+.offline details>*:not(summary){margin:12px 15px;display:block}
+.offline a{padding:12px;background:#334ff5;border-radius:12px;color:white;text-decoration:none;text-align:center;display:block}
+@media(min-width:801px){.offline .scene{max-width:400px;margin:auto}}
+@media(max-width:800px){.scene .portrait{flex:0 0 38%;min-width:0}.scene .bubble{min-width:0;overflow-wrap:anywhere}.scene .portrait svg{display:block;width:100%;height:auto}.scene{height:auto;min-height:145px}.copy,.row,.grid{min-width:0}}
+</style>
+<header><div class="brand"><div class="logo"><i></i><i></i><i></i></div>Тон дела</div><button onclick="rules.showModal()"><span>?</span>Как играть</button></header>
+<main id="game" aria-live="polite"><div class="offline"><p>Нажми на ответ, чтобы увидеть реакцию. За зелёный ответ начисли себе 2 балла, за жёлтый — 1, за красный — 0.</p><section id="q0"><div class="tag">1 из 9 · 09:00</div><h1>Срок под угрозой</h1><div class="scene"><div class="portrait idle"><svg viewBox="60 0 370 370" style="--cycle:3.5s" aria-hidden="true">
+<path fill="#dbe9ff" d="M325 0H500V278H325z"/><circle fill="#fff5c3" cx="439" cy="73" r="44"/>
+<path fill="#96b3f6" d="M326 145h36v-41h39v78h38v-48h49V92h12v192H326"/>
+<path stroke="#eef5ff" stroke-width="10" d="M320 0v277m90-277v277M320 97h180M312 273h188"/>
+<g class="leaves" fill="#36715b"><path d="M46 295Q-32 240 3 170Q58 197 46 295"/><path d="M43 280Q24 160 91 136Q114 196 43 280"/><path fill="#549d76" d="M49 288Q59 210 119 219Q116 259 49 288"/></g>
+<path fill="#fff5da" d="M6 267h88l-9 68H16z"/>
+<rect x="73" y="221" width="207" height="139" rx="50" fill="#343960"/>
+<g stroke="#211f36" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g class="breath"><path fill="#22213d" d="M121 197Q152 167 144 99C129 2 290-18 296 95Q293 173 322 203Q235 253 121 197Z"/>
+<path fill="#ff713e" d="M84 350Q89 241 140 218L201 196H249Q340 204 363 350Z"/>
+<path fill="#ffbb8e" d="M193 149L254 156L250 204Q238 244 189 211Z"/>
+<path fill="#241f39" stroke="none" d="M194 154L253 168L251 202Q221 200 194 171"/>
+<g class="gesture"><g class="head"><path fill="#ffbb8e" d="M175 98Q182 36 243 45Q299 50 292 122L286 154Q279 193 244 190Q207 186 187 150C152 160 143 106 174 119Z"/>
+
+<path fill="#22213d" d="M173 116Q141 56 196 32Q277 0 301 100Q269 96 244 58Q235 91 190 104L186 125Z"/>
+
+<path d="M167 130l9 6m77-21 6 22-9 2" fill="none"/>
+<path class="brows" fill="none" d="M206 99q10 -7 20 -4M266 95q10 -4 17 4"/><g fill="#f36451" stroke="none" opacity=".38"><ellipse cx="213" cy="139" rx="11" ry="5"/><ellipse cx="277" cy="137" rx="8" ry="4"/></g><g class="look"><g class="blink" fill="#211f36"><ellipse cx="222" cy="117" rx="3" ry="6"/><ellipse cx="275" cy="116" rx="3" ry="6"/></g></g>
+<path fill="none" d="M231 158Q248 158 262 155"/>
+
+<circle cx="175" cy="149" r="6" fill="#ffdb57"/>
+</g></g><path fill="none" d="M140 283l-4 38m43-111q45 62 87-1"/></g>
+
+<path fill="#f3c492" d="M-5 325H510V380H-5Z"/>
+<g class="hand"><path fill="#ff713e" d="M104 272Q75 333 132 340L219 341L225 297L152 293"/>
+<path fill="#ffbb8e" d="M219 309Q254 294 293 329L219 332Z"/>
+<path fill="none" d="M237 310q12 0 21 9m-29-3q12 0 18 8"/></g><path fill="#888fae" d="M197 331H453V343H209Q197 343 197 331"/>
+<path fill="#e2e5f1" d="M254 331L284 224Q285 217 293 217H473Q480 217 478 225L450 331Z"/>
+<circle cx="369" cy="275" r="12" fill="#fff" stroke="none"/>
+</g></svg></div><div class="bubble"><small>Лена · дизайнер</small>Мне ещё два макета доделывать. Боюсь, к двенадцати афишу не успею.</div></div><p>К полудню нужна афиша форума. До публикации осталось три часа.</p><h3>Что вы скажете?</h3><details name="s0"><summary>А. Афиша нужна к двенадцати. Как распределишь время, решай сама.</summary><div class="picked y"><strong>≈ Частично верно</strong><div>«Ладно. Попробую делать всё сразу.»</div></div><b>Приказ без приоритетов</b><p>Срок понятен, но три задачи по-прежнему конкурируют. Лена может решить, что о перегрузке лучше молчать.</p><a href="#q1">Дальше →</a></details><details name="s0"><summary>Б. Афиша нужна для старта регистрации. Остальное перенесём на завтра. Покажешь черновик в одиннадцать?</summary><div class="picked g"><strong>✓ Удачный ответ</strong><div>«Тогда успеваю! К одиннадцати покажу два варианта.»</div></div><b>Ясный приоритет</b><p>Вы объяснили цель, убрали конфликт задач и предложили время для проверки. У Лены остался выбор, как сделать афишу.</p><a href="#q1">Дальше →</a></details><details name="s0"><summary>В. Ты всегда нас выручаешь. Постарайся, пожалуйста, успеть со всеми тремя.</summary><div class="picked r"><strong>× Неудачный ответ</strong><div>«Спасибо… Видимо, опять придётся без перерыва.»</div></div><b>Давление через похвалу</b><p>Добрые слова не освободили время. Теперь признаться в нехватке сил ещё труднее.</p><a href="#q1">Дальше →</a></details></section><section id="q1"><div class="tag">2 из 9 · 10:15</div><h1>Ошибка в письме</h1><div class="scene"><div class="portrait idle"><svg viewBox="60 0 370 370" style="--cycle:3.9s" aria-hidden="true">
+<path fill="#dbe9ff" d="M325 0H500V278H325z"/><circle fill="#fff5c3" cx="439" cy="73" r="44"/>
+<path fill="#96b3f6" d="M326 145h36v-41h39v78h38v-48h49V92h12v192H326"/>
+<path stroke="#eef5ff" stroke-width="10" d="M320 0v277m90-277v277M320 97h180M312 273h188"/>
+<g class="leaves" fill="#36715b"><path d="M46 295Q-32 240 3 170Q58 197 46 295"/><path d="M43 280Q24 160 91 136Q114 196 43 280"/><path fill="#549d76" d="M49 288Q59 210 119 219Q116 259 49 288"/></g>
+<path fill="#fff5da" d="M6 267h88l-9 68H16z"/>
+<rect x="73" y="221" width="207" height="139" rx="50" fill="#343960"/>
+<g stroke="#211f36" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g class="breath">
+<path fill="#3951de" d="M84 350Q89 241 140 218L201 196H249Q340 204 363 350Z"/>
+<path fill="#ffc69e" d="M193 149L254 156L250 204Q238 244 189 211Z"/>
+<path fill="#241f39" stroke="none" d="M194 154L253 168L251 202Q221 200 194 171"/>
+<g class="gesture"><g class="head"><path fill="#ffc69e" d="M175 98Q182 36 243 45Q299 50 292 122L286 154Q279 193 244 190Q207 186 187 150C152 160 143 106 174 119Z"/>
+
+<path fill="#572e28" d="M175 119Q127 82 164 55Q157 20 195 31Q232 2 251 27Q321 18 296 81L283 73Q254 90 200 77L187 122Z"/>
+
+<path d="M167 130l9 6m77-21 6 22-9 2" fill="none"/>
+<path class="brows" fill="none" d="M206 99q10 -7 20 -4M266 95q10 -4 17 4"/><g fill="#f36451" stroke="none" opacity=".38"><ellipse cx="213" cy="139" rx="11" ry="5"/><ellipse cx="277" cy="137" rx="8" ry="4"/></g><g class="look"><g class="blink" fill="#211f36"><ellipse cx="222" cy="117" rx="3" ry="6"/><ellipse cx="275" cy="116" rx="3" ry="6"/></g></g>
+<path fill="none" d="M231 158Q248 158 262 155"/>
+
+
+</g></g><path fill="none" d="M140 283l-4 38m43-111q45 62 87-1"/></g>
+
+<path fill="#f3c492" d="M-5 325H510V380H-5Z"/>
+<g class="hand"><path fill="#3951de" d="M104 272Q75 333 132 340L219 341L225 297L152 293"/>
+<path fill="#ffc69e" d="M219 309Q254 294 293 329L219 332Z"/>
+<path fill="none" d="M237 310q12 0 21 9m-29-3q12 0 18 8"/></g><path fill="#888fae" d="M197 331H453V343H209Q197 343 197 331"/>
+<path fill="#e2e5f1" d="M254 331L284 224Q285 217 293 217H473Q480 217 478 225L450 331Z"/>
+<circle cx="369" cy="275" r="12" fill="#fff" stroke="none"/>
+</g></svg></div><div class="bubble"><small>Илья · координатор</small>Это я взял адрес из старого списка. Что теперь делать?</div></div><p>В приглашении для ста участников указан неверный адрес. До второй рассылки десять минут.</p><h3>Что вы скажете?</h3><details name="s1"><summary>А. Останови рассылку. Сверим адрес с бронью, потом отправь исправление первой группе. Спасибо, что сразу сказал.</summary><div class="picked g"><strong>✓ Удачный ответ</strong><div>«Остановил. Уже сверяю с подтверждением брони.»</div></div><b>Прямое поручение</b><p>Короткая команда остановила ошибку. Благодарность за честность помогает быстрее узнавать о проблемах.</p><a href="#q2">Дальше →</a></details><details name="s1"><summary>Б. Исправь всё за десять минут. На планёрке расскажешь всем, как так получилось.</summary><div class="picked r"><strong>× Неудачный ответ</strong><div>«Исправлю. Надеюсь, никто больше не заметил.»</div></div><b>Угроза публичного разбора</b><p>Илья услышал срок и угрозу. Порядок действий остался неясным, а следующую ошибку он может скрыть.</p><a href="#q2">Дальше →</a></details><details name="s1"><summary>В. Не переживай, я сам разошлю исправления. Иди пока отдыхай.</summary><div class="picked y"><strong>≈ Частично верно</strong><div>«Хорошо. А вторую рассылку оставлять?»</div></div><b>Ответственность забрал руководитель</b><p>Поддержка снижает тревогу, но автоматическая отправка продолжается. Сначала остановите её.</p><a href="#q2">Дальше →</a></details></section><section id="q2"><div class="tag">3 из 9 · 10:50</div><h1>Идея новичка</h1><div class="scene"><div class="portrait idle"><svg viewBox="60 0 370 370" style="--cycle:4.7s" aria-hidden="true">
+<path fill="#dbe9ff" d="M325 0H500V278H325z"/><circle fill="#fff5c3" cx="439" cy="73" r="44"/>
+<path fill="#96b3f6" d="M326 145h36v-41h39v78h38v-48h49V92h12v192H326"/>
+<path stroke="#eef5ff" stroke-width="10" d="M320 0v277m90-277v277M320 97h180M312 273h188"/>
+<g class="leaves" fill="#36715b"><path d="M46 295Q-32 240 3 170Q58 197 46 295"/><path d="M43 280Q24 160 91 136Q114 196 43 280"/><path fill="#549d76" d="M49 288Q59 210 119 219Q116 259 49 288"/></g>
+<path fill="#fff5da" d="M6 267h88l-9 68H16z"/>
+<rect x="73" y="221" width="207" height="139" rx="50" fill="#343960"/>
+<g stroke="#211f36" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g class="breath"><path fill="#9c3923" d="M121 197Q152 167 144 99C129 2 290-18 296 95Q293 173 322 203Q235 253 121 197Z"/>
+<path fill="#9849c1" d="M84 350Q89 241 140 218L201 196H249Q340 204 363 350Z"/>
+<path fill="#ffd0b4" d="M193 149L254 156L250 204Q238 244 189 211Z"/>
+<path fill="#241f39" stroke="none" d="M194 154L253 168L251 202Q221 200 194 171"/>
+<g class="gesture"><g class="head"><path fill="#ffd0b4" d="M175 98Q182 36 243 45Q299 50 292 122L286 154Q279 193 244 190Q207 186 187 150C152 160 143 106 174 119Z"/>
+<circle cx="165" cy="50" r="36" fill="#9c3923"/><path d="M152 80Q166 56 195 59" stroke="#f8c440" stroke-width="9"/>
+<path fill="#9c3923" d="M173 116Q141 56 196 32Q277 0 301 100Q269 96 244 58Q235 91 190 104L186 125Z"/>
+<path d="M205 139h1m8 4h1m7-5h1m49 2h1m5-4h1" stroke="#ad5938" stroke-width="4"/>
+<path d="M167 130l9 6m77-21 6 22-9 2" fill="none"/>
+<path class="brows" fill="none" d="M206 99q10 -7 20 -4M266 95q10 -4 17 4"/><g fill="#f36451" stroke="none" opacity=".38"><ellipse cx="213" cy="139" rx="11" ry="5"/><ellipse cx="277" cy="137" rx="8" ry="4"/></g><g class="look"><g class="blink" fill="#211f36"><ellipse cx="222" cy="117" rx="3" ry="6"/><ellipse cx="275" cy="116" rx="3" ry="6"/></g></g>
+<path fill="none" d="M231 158Q248 158 262 155"/>
+
+<circle cx="175" cy="149" r="6" fill="#ffdb57"/>
+</g></g><path fill="none" d="M140 283l-4 38m43-111q45 62 87-1"/></g>
+
+<path fill="#f3c492" d="M-5 325H510V380H-5Z"/>
+<g class="hand"><path fill="#9849c1" d="M104 272Q75 333 132 340L219 341L225 297L152 293"/>
+<path fill="#ffd0b4" d="M219 309Q254 294 293 329L219 332Z"/>
+<path fill="none" d="M237 310q12 0 21 9m-29-3q12 0 18 8"/></g><path fill="#888fae" d="M197 331H453V343H209Q197 343 197 331"/>
+<path fill="#e2e5f1" d="M254 331L284 224Q285 217 293 217H473Q480 217 478 225L450 331Z"/>
+<circle cx="369" cy="275" r="12" fill="#fff" stroke="none"/>
+</g></svg></div><div class="bubble"><small>Соня · редактор</small>Я бы заменила названия секций вопросами. Так проще выбрать. Можно попробовать?</div></div><p>До публикации программы есть полчаса. Соня впервые отвечает за текст на сайте.</p><h3>Что вы скажете?</h3><details name="s2"><summary>А. Сейчас не время экспериментировать. Делай по шаблону и не отвлекай меня.</summary><div class="picked r"><strong>× Неудачный ответ</strong><div>«Хорошо. Оставлю старые заголовки.»</div></div><b>Инициатива осталась без ответа</b><p>Отказ без объяснения может отбить желание предлагать идеи. Времени достаточно для небольшой пробы.</p><a href="#q3">Дальше →</a></details><details name="s2"><summary>Б. Попробуй на одной секции. Через десять минут сравним, где понятнее тема выступления.</summary><div class="picked g"><strong>✓ Удачный ответ</strong><div>«Сделаю два варианта и покажу их волонтёрам.»</div></div><b>Проверка идеи</b><p>Вы дали Соне возможность проявить инициативу и договорились, как оценить результат до публикации.</p><a href="#q3">Дальше →</a></details><details name="s2"><summary>В. Мне нравится! Перепиши всю программу, а я посмотрю перед публикацией.</summary><div class="picked y"><strong>≈ Частично верно</strong><div>«Постараюсь. Если не подойдёт, вернуть всё уже не успею.»</div></div><b>Поддержка без проверки</b><p>Вы поддержали идею. Проба на одной секции оставила бы время на исправления.</p><a href="#q3">Дальше →</a></details></section><section id="q3"><div class="tag">4 из 9 · 11:30</div><h1>Спор о макете</h1><div class="scene"><div class="portrait idle"><svg viewBox="60 0 370 370" style="--cycle:3.5s" aria-hidden="true">
+<path fill="#dbe9ff" d="M325 0H500V278H325z"/><circle fill="#fff5c3" cx="439" cy="73" r="44"/>
+<path fill="#96b3f6" d="M326 145h36v-41h39v78h38v-48h49V92h12v192H326"/>
+<path stroke="#eef5ff" stroke-width="10" d="M320 0v277m90-277v277M320 97h180M312 273h188"/>
+<g class="leaves" fill="#36715b"><path d="M46 295Q-32 240 3 170Q58 197 46 295"/><path d="M43 280Q24 160 91 136Q114 196 43 280"/><path fill="#549d76" d="M49 288Q59 210 119 219Q116 259 49 288"/></g>
+<path fill="#fff5da" d="M6 267h88l-9 68H16z"/>
+<rect x="73" y="221" width="207" height="139" rx="50" fill="#343960"/>
+<g stroke="#211f36" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g class="breath"><path fill="#22213d" d="M121 197Q152 167 144 99C129 2 290-18 296 95Q293 173 322 203Q235 253 121 197Z"/>
+<path fill="#ff713e" d="M84 350Q89 241 140 218L201 196H249Q340 204 363 350Z"/>
+<path fill="#ffbb8e" d="M193 149L254 156L250 204Q238 244 189 211Z"/>
+<path fill="#241f39" stroke="none" d="M194 154L253 168L251 202Q221 200 194 171"/>
+<g class="gesture"><g class="head"><path fill="#ffbb8e" d="M175 98Q182 36 243 45Q299 50 292 122L286 154Q279 193 244 190Q207 186 187 150C152 160 143 106 174 119Z"/>
+
+<path fill="#22213d" d="M173 116Q141 56 196 32Q277 0 301 100Q269 96 244 58Q235 91 190 104L186 125Z"/>
+
+<path d="M167 130l9 6m77-21 6 22-9 2" fill="none"/>
+<path class="brows" fill="none" d="M206 99q10 -7 20 -4M266 95q10 -4 17 4"/><g fill="#f36451" stroke="none" opacity=".38"><ellipse cx="213" cy="139" rx="11" ry="5"/><ellipse cx="277" cy="137" rx="8" ry="4"/></g><g class="look"><g class="blink" fill="#211f36"><ellipse cx="222" cy="117" rx="3" ry="6"/><ellipse cx="275" cy="116" rx="3" ry="6"/></g></g>
+<path fill="none" d="M231 158Q248 158 262 155"/>
+
+<circle cx="175" cy="149" r="6" fill="#ffdb57"/>
+</g></g><path fill="none" d="M140 283l-4 38m43-111q45 62 87-1"/></g>
+
+<path fill="#f3c492" d="M-5 325H510V380H-5Z"/>
+<g class="hand"><path fill="#ff713e" d="M104 272Q75 333 132 340L219 341L225 297L152 293"/>
+<path fill="#ffbb8e" d="M219 309Q254 294 293 329L219 332Z"/>
+<path fill="none" d="M237 310q12 0 21 9m-29-3q12 0 18 8"/></g><path fill="#888fae" d="M197 331H453V343H209Q197 343 197 331"/>
+<path fill="#e2e5f1" d="M254 331L284 224Q285 217 293 217H473Q480 217 478 225L450 331Z"/>
+<circle cx="369" cy="275" r="12" fill="#fff" stroke="none"/>
+</g></svg></div><div class="bubble"><small>Лена · дизайнер</small>Я бы оставила как есть. Если увеличить дату, придётся убрать иллюстрацию.</div></div><p>На телефоне дата форума почти не видна. Через полчаса афиша должна быть на сайте.</p><h3>Что вы скажете?</h3><details name="s3"><summary>А. Давай оставим. Ты дизайнер, тебе виднее.</summary><div class="picked y"><strong>≈ Частично верно</strong><div>«Хорошо, выгружаю. Дату можно будет поискать на сайте.»</div></div><b>Уступка без проверки</b><p>Вы доверились специалисту, но оставили проблему читателя без решения.</p><a href="#q4">Дальше →</a></details><details name="s3"><summary>Б. Убери иллюстрацию и сделай дату вдвое крупнее. Не будем спорить.</summary><div class="picked r"><strong>× Неудачный ответ</strong><div>«Как скажешь. Другой вариант тогда показывать не буду.»</div></div><b>Готовое решение</b><p>Дата станет заметнее, но вы закрыли обсуждение, хотя время для короткой проверки ещё есть.</p><a href="#q4">Дальше →</a></details><details name="s3"><summary>В. Важно, чтобы дату сразу видели с телефона. Как это сделать? Проверим вариант через десять минут.</summary><div class="picked g"><strong>✓ Удачный ответ</strong><div>«Сдвину рисунок и вынесу дату на цветную плашку. Давай проверим!»</div></div><b>Свобода в рамках задачи</b><p>Вы задали проверяемый критерий и срок. Способ решения остался за дизайнером.</p><a href="#q4">Дальше →</a></details></section><section id="q4"><div class="tag">5 из 9 · 13:20</div><h1>Две срочные задачи</h1><div class="scene"><div class="portrait idle"><svg viewBox="60 0 370 370" style="--cycle:3.9s" aria-hidden="true">
+<path fill="#dbe9ff" d="M325 0H500V278H325z"/><circle fill="#fff5c3" cx="439" cy="73" r="44"/>
+<path fill="#96b3f6" d="M326 145h36v-41h39v78h38v-48h49V92h12v192H326"/>
+<path stroke="#eef5ff" stroke-width="10" d="M320 0v277m90-277v277M320 97h180M312 273h188"/>
+<g class="leaves" fill="#36715b"><path d="M46 295Q-32 240 3 170Q58 197 46 295"/><path d="M43 280Q24 160 91 136Q114 196 43 280"/><path fill="#549d76" d="M49 288Q59 210 119 219Q116 259 49 288"/></g>
+<path fill="#fff5da" d="M6 267h88l-9 68H16z"/>
+<rect x="73" y="221" width="207" height="139" rx="50" fill="#343960"/>
+<g stroke="#211f36" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g class="breath">
+<path fill="#3951de" d="M84 350Q89 241 140 218L201 196H249Q340 204 363 350Z"/>
+<path fill="#ffc69e" d="M193 149L254 156L250 204Q238 244 189 211Z"/>
+<path fill="#241f39" stroke="none" d="M194 154L253 168L251 202Q221 200 194 171"/>
+<g class="gesture"><g class="head"><path fill="#ffc69e" d="M175 98Q182 36 243 45Q299 50 292 122L286 154Q279 193 244 190Q207 186 187 150C152 160 143 106 174 119Z"/>
+
+<path fill="#572e28" d="M175 119Q127 82 164 55Q157 20 195 31Q232 2 251 27Q321 18 296 81L283 73Q254 90 200 77L187 122Z"/>
+
+<path d="M167 130l9 6m77-21 6 22-9 2" fill="none"/>
+<path class="brows" fill="none" d="M206 99q10 -7 20 -4M266 95q10 -4 17 4"/><g fill="#f36451" stroke="none" opacity=".38"><ellipse cx="213" cy="139" rx="11" ry="5"/><ellipse cx="277" cy="137" rx="8" ry="4"/></g><g class="look"><g class="blink" fill="#211f36"><ellipse cx="222" cy="117" rx="3" ry="6"/><ellipse cx="275" cy="116" rx="3" ry="6"/></g></g>
+<path fill="none" d="M231 158Q248 158 262 155"/>
+
+
+</g></g><path fill="none" d="M140 283l-4 38m43-111q45 62 87-1"/></g>
+
+<path fill="#f3c492" d="M-5 325H510V380H-5Z"/>
+<g class="hand"><path fill="#3951de" d="M104 272Q75 333 132 340L219 341L225 297L152 293"/>
+<path fill="#ffc69e" d="M219 309Q254 294 293 329L219 332Z"/>
+<path fill="none" d="M237 310q12 0 21 9m-29-3q12 0 18 8"/></g><path fill="#888fae" d="M197 331H453V343H209Q197 343 197 331"/>
+<path fill="#e2e5f1" d="M254 331L284 224Q285 217 293 217H473Q480 217 478 225L450 331Z"/>
+<circle cx="369" cy="275" r="12" fill="#fff" stroke="none"/>
+</g></svg></div><div class="bubble"><small>Илья · координатор</small>Я уже час собираю список. Теперь ещё и партнёры звонят. За что браться?</div></div><p>Партнёры ждут подтверждения до 14:00. Список волонтёров понадобится только вечером.</p><h3>Что вы скажете?</h3><details name="s4"><summary>А. Обе задачи важны. Буду ждать отчёт каждые пятнадцать минут.</summary><div class="picked r"><strong>× Неудачный ответ</strong><div>«Тогда сейчас сяду писать первый отчёт.»</div></div><b>Избыточный контроль</b><p>Частые отчёты отнимают время. Вы так и не сказали, какая задача важнее.</p><a href="#q5">Дальше →</a></details><details name="s4"><summary>Б. Сначала подтверди участие партнёров до двух, иначе потеряем зал. Список нужен к пяти. Что может помешать?</summary><div class="picked g"><strong>✓ Удачный ответ</strong><div>«Нужен номер администратора. Если пришлёшь сейчас, всё успею.»</div></div><b>Приоритет и помощь</b><p>Причина срока понятна. Вопрос о препятствиях помог вовремя обнаружить, чего не хватает для работы.</p><a href="#q5">Дальше →</a></details><details name="s4"><summary>В. Сам выбери, с чего начать. Я доверяю твоему опыту.</summary><div class="picked y"><strong>≈ Частично верно</strong><div>«Сначала закончу список, чтобы больше к нему не возвращаться.»</div></div><b>Не хватает контекста</b><p>Для самостоятельного решения Илье нужно знать, что от ответа партнёрам зависит бронь зала.</p><a href="#q5">Дальше →</a></details></section><section id="q5"><div class="tag">6 из 9 · 14:10</div><h1>Первый звонок</h1><div class="scene"><div class="portrait idle"><svg viewBox="60 0 370 370" style="--cycle:5.1s" aria-hidden="true">
+<path fill="#dbe9ff" d="M325 0H500V278H325z"/><circle fill="#fff5c3" cx="439" cy="73" r="44"/>
+<path fill="#96b3f6" d="M326 145h36v-41h39v78h38v-48h49V92h12v192H326"/>
+<path stroke="#eef5ff" stroke-width="10" d="M320 0v277m90-277v277M320 97h180M312 273h188"/>
+<g class="leaves" fill="#36715b"><path d="M46 295Q-32 240 3 170Q58 197 46 295"/><path d="M43 280Q24 160 91 136Q114 196 43 280"/><path fill="#549d76" d="M49 288Q59 210 119 219Q116 259 49 288"/></g>
+<path fill="#fff5da" d="M6 267h88l-9 68H16z"/>
+<rect x="73" y="221" width="207" height="139" rx="50" fill="#343960"/>
+<g stroke="#211f36" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g class="breath">
+<path fill="#eaa52e" d="M84 350Q89 241 140 218L201 196H249Q340 204 363 350Z"/>
+<path fill="#b87752" d="M193 149L254 156L250 204Q238 244 189 211Z"/>
+<path fill="#241f39" stroke="none" d="M194 154L253 168L251 202Q221 200 194 171"/>
+<g class="gesture"><g class="head"><path fill="#b87752" d="M175 98Q182 36 243 45Q299 50 292 122L286 154Q279 193 244 190Q207 186 187 150C152 160 143 106 174 119Z"/>
+
+<path fill="#262033" d="M175 119Q134 95 153 68Q134 40 170 39Q178 5 210 23Q238 1 257 26Q296 12 297 46Q332 61 296 87Q280 92 267 77Q244 92 224 76Q205 91 188 85L185 124Z"/>
+<g fill="#4a487b"><path d="M151 115C127 8 299 -24 311 110L301 111C289 0 139 33 164 113Z"/><rect x="144" y="99" rx="13" width="36" height="55"/></g>
+<path d="M167 130l9 6m77-21 6 22-9 2" fill="none"/>
+<path class="brows" fill="none" d="M206 99q10 -7 20 -4M266 95q10 -4 17 4"/><g fill="#f36451" stroke="none" opacity=".38"><ellipse cx="213" cy="139" rx="11" ry="5"/><ellipse cx="277" cy="137" rx="8" ry="4"/></g><g class="look"><g class="blink" fill="#211f36"><ellipse cx="222" cy="117" rx="3" ry="6"/><ellipse cx="275" cy="116" rx="3" ry="6"/></g></g>
+<path fill="none" d="M231 158Q248 158 262 155"/>
+
+
+</g></g><path fill="none" d="M140 283l-4 38m43-111q45 62 87-1"/></g>
+
+<path fill="#f3c492" d="M-5 325H510V380H-5Z"/>
+<g class="hand"><path fill="#eaa52e" d="M104 272Q75 333 132 340L219 341L225 297L152 293"/>
+<path fill="#b87752" d="M219 309Q254 294 293 329L219 332Z"/>
+<path fill="none" d="M237 310q12 0 21 9m-29-3q12 0 18 8"/></g><path fill="#888fae" d="M197 331H453V343H209Q197 343 197 331"/>
+<path fill="#e2e5f1" d="M254 331L284 224Q285 217 293 217H473Q480 217 478 225L450 331Z"/>
+<circle cx="369" cy="275" r="12" fill="#fff" stroke="none"/>
+</g></svg></div><div class="bubble"><small>Тимур · волонтёр</small>Боюсь растеряться, если спросят про дорогу. Может, кто-то другой позвонит?</div></div><p>Тимуру нужно уточнить время приезда трёх спикеров до 15:00. Он впервые звонит от имени команды.</p><h3>Что вы скажете?</h3><details name="s5"><summary>А. Давай разыграем первый звонок. Я дам схему проезда, а потом ты свяжешься со всеми тремя до трёх.</summary><div class="picked g"><strong>✓ Удачный ответ</strong><div>«Давай! Я начну с приветствия, а ты спроси про метро.»</div></div><b>Репетиция и поддержка</b><p>Вы помогли отработать сложный момент. Тимур знает, что делать дальше, и сам отвечает за звонки.</p><a href="#q6">Дальше →</a></details><details name="s5"><summary>Б. Хорошо, я позвоню сам. В следующий раз попробуешь.</summary><div class="picked y"><strong>≈ Частично верно</strong><div>«Спасибо. Можно тогда хотя бы послушать?»</div></div><b>Разовая помощь</b><p>Сейчас звонки состоятся, но Тимур не потренируется. Можно провести первый разговор вместе.</p><a href="#q6">Дальше →</a></details><details name="s5"><summary>В. Тут даже школьник справится. Жду от тебя три ответа к трём.</summary><div class="picked r"><strong>× Неудачный ответ</strong><div>«Понял. Напишу им в чат, вдруг успеют ответить.»</div></div><b>Сравнение усиливает страх</b><p>Срок понятен, но насмешка заставила Тимура избегать звонка. Предложите короткую репетицию.</p><a href="#q6">Дальше →</a></details></section><section id="q6"><div class="tag">7 из 9 · 15:40</div><h1>Сбой на сайте</h1><div class="scene"><div class="portrait idle"><svg viewBox="60 0 370 370" style="--cycle:4.3s" aria-hidden="true">
+<path fill="#dbe9ff" d="M325 0H500V278H325z"/><circle fill="#fff5c3" cx="439" cy="73" r="44"/>
+<path fill="#96b3f6" d="M326 145h36v-41h39v78h38v-48h49V92h12v192H326"/>
+<path stroke="#eef5ff" stroke-width="10" d="M320 0v277m90-277v277M320 97h180M312 273h188"/>
+<g class="leaves" fill="#36715b"><path d="M46 295Q-32 240 3 170Q58 197 46 295"/><path d="M43 280Q24 160 91 136Q114 196 43 280"/><path fill="#549d76" d="M49 288Q59 210 119 219Q116 259 49 288"/></g>
+<path fill="#fff5da" d="M6 267h88l-9 68H16z"/>
+<rect x="73" y="221" width="207" height="139" rx="50" fill="#343960"/>
+<g stroke="#211f36" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g class="breath"><path fill="#242034" d="M121 197Q152 167 144 99C129 2 290-18 296 95Q293 173 322 203Q235 253 121 197Z"/>
+<path fill="#15866c" d="M84 350Q89 241 140 218L201 196H249Q340 204 363 350Z"/>
+<path fill="#ce805c" d="M193 149L254 156L250 204Q238 244 189 211Z"/>
+<path fill="#241f39" stroke="none" d="M194 154L253 168L251 202Q221 200 194 171"/>
+<g class="gesture"><g class="head"><path fill="#ce805c" d="M175 98Q182 36 243 45Q299 50 292 122L286 154Q279 193 244 190Q207 186 187 150C152 160 143 106 174 119Z"/>
+
+<path fill="#242034" d="M173 116Q141 56 196 32Q277 0 301 100Q269 96 244 58Q235 91 190 104L186 125Z"/>
+
+<path d="M167 130l9 6m77-21 6 22-9 2" fill="none"/>
+<path class="brows" fill="none" d="M206 99q10 -7 20 -4M266 95q10 -4 17 4"/><g fill="#f36451" stroke="none" opacity=".38"><ellipse cx="213" cy="139" rx="11" ry="5"/><ellipse cx="277" cy="137" rx="8" ry="4"/></g><g class="look"><g class="blink" fill="#211f36"><ellipse cx="222" cy="117" rx="3" ry="6"/><ellipse cx="275" cy="116" rx="3" ry="6"/></g></g>
+<path fill="none" d="M231 158Q248 158 262 155"/>
+<g fill="none"><circle cx="221" cy="118" r="19"/><circle cx="276" cy="117" r="18"/><path d="M240 116h18"/></g>
+<circle cx="175" cy="149" r="6" fill="#ffdb57"/>
+</g></g><path fill="none" d="M140 283l-4 38m43-111q45 62 87-1"/></g>
+
+<path fill="#f3c492" d="M-5 325H510V380H-5Z"/>
+<g class="hand"><path fill="#15866c" d="M104 272Q75 333 132 340L219 341L225 297L152 293"/>
+<path fill="#ce805c" d="M219 309Q254 294 293 329L219 332Z"/>
+<path fill="none" d="M237 310q12 0 21 9m-29-3q12 0 18 8"/></g><path fill="#888fae" d="M197 331H453V343H209Q197 343 197 331"/>
+<path fill="#e2e5f1" d="M254 331L284 224Q285 217 293 217H473Q480 217 478 225L450 331Z"/>
+<circle cx="369" cy="275" r="12" fill="#fff" stroke="none"/>
+</g></svg></div><div class="bubble"><small>Маша · разработчик</small>Вижу дубли. Я могу поискать причину, но на это уйдёт минут двадцать.</div></div><p>Форма выдаёт один и тот же билет разным людям. Каждую минуту появляются новые заявки.</p><h3>Что вы скажете?</h3><details name="s6"><summary>А. Давай сначала обсудим с командой, стоит ли закрывать форму.</summary><div class="picked y"><strong>≈ Частично верно</strong><div>«Соберу всех. Пока обсуждаем, заявки продолжают идти.»</div></div><b>Обсуждение в момент сбоя</b><p>Пока команда выбирает решение, растёт число ошибочных билетов. Сначала ограничьте последствия.</p><a href="#q7">Дальше →</a></details><details name="s6"><summary>Б. У тебя пять минут, чтобы всё заработало. Иначе будешь сама объясняться с участниками.</summary><div class="picked r"><strong>× Неудачный ответ</strong><div>«Попробую быстро поправить код прямо сейчас.»</div></div><b>Угроза вместо плана</b><p>Страх подталкивает к спешке. Вы не обозначили, как остановить выдачу дублей.</p><a href="#q7">Дальше →</a></details><details name="s6"><summary>В. Маша, сейчас приостанови регистрацию и подтверди в чате. Я предупрежу участников. Затем вместе проверим дубли.</summary><div class="picked g"><strong>✓ Удачный ответ</strong><div>«Форму закрыла, написала в чат. Открываю журнал заявок.»</div></div><b>Уместный приказ</b><p>При продолжающемся сбое нужна короткая команда. Вы назвали действие, способ подтверждения и свою часть работы.</p><a href="#q7">Дальше →</a></details></section><section id="q7"><div class="tag">8 из 9 · 16:25</div><h1>Разговор после сбоя</h1><div class="scene"><div class="portrait idle"><svg viewBox="60 0 370 370" style="--cycle:5.5s" aria-hidden="true">
+<path fill="#dbe9ff" d="M325 0H500V278H325z"/><circle fill="#fff5c3" cx="439" cy="73" r="44"/>
+<path fill="#96b3f6" d="M326 145h36v-41h39v78h38v-48h49V92h12v192H326"/>
+<path stroke="#eef5ff" stroke-width="10" d="M320 0v277m90-277v277M320 97h180M312 273h188"/>
+<g class="leaves" fill="#36715b"><path d="M46 295Q-32 240 3 170Q58 197 46 295"/><path d="M43 280Q24 160 91 136Q114 196 43 280"/><path fill="#549d76" d="M49 288Q59 210 119 219Q116 259 49 288"/></g>
+<path fill="#fff5da" d="M6 267h88l-9 68H16z"/>
+<rect x="73" y="221" width="207" height="139" rx="50" fill="#343960"/>
+<g stroke="#211f36" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g class="breath"><path fill="#eabe66" d="M121 197Q152 167 144 99C129 2 290-18 296 95Q293 173 322 203Q235 253 121 197Z"/>
+<path fill="#bd3d67" d="M84 350Q89 241 140 218L201 196H249Q340 204 363 350Z"/>
+<path fill="#f6bc96" d="M193 149L254 156L250 204Q238 244 189 211Z"/>
+<path fill="#241f39" stroke="none" d="M194 154L253 168L251 202Q221 200 194 171"/>
+<g class="gesture"><g class="head"><path fill="#f6bc96" d="M175 98Q182 36 243 45Q299 50 292 122L286 154Q279 193 244 190Q207 186 187 150C152 160 143 106 174 119Z"/>
+
+<path fill="#eabe66" d="M173 116Q141 55 193 35Q285 0 302 96L275 88L263 63L263 88L202 90L188 125Z"/>
+<path d="M168 125V96C165 15 298 6 300 106" stroke="#44375d" fill="none" stroke-width="8"/><rect x="150" y="105" width="30" height="46" rx="13" fill="#544971"/><path d="M162 142Q166 177 218 168" fill="none"/><rect x="207" y="162" width="18" height="10" rx="5"/>
+<path d="M167 130l9 6m77-21 6 22-9 2" fill="none"/>
+<path class="brows" fill="none" d="M206 99q10 -7 20 -4M266 95q10 -4 17 4"/><g fill="#f36451" stroke="none" opacity=".38"><ellipse cx="213" cy="139" rx="11" ry="5"/><ellipse cx="277" cy="137" rx="8" ry="4"/></g><g class="look"><g class="blink" fill="#211f36"><ellipse cx="222" cy="117" rx="3" ry="6"/><ellipse cx="275" cy="116" rx="3" ry="6"/></g></g>
+<path fill="none" d="M231 158Q248 158 262 155"/>
+
+<circle cx="175" cy="149" r="6" fill="#ffdb57"/>
+</g></g><path fill="none" d="M140 283l-4 38m43-111q45 62 87-1"/></g>
+
+<path fill="#f3c492" d="M-5 325H510V380H-5Z"/>
+<g class="hand"><path fill="#bd3d67" d="M104 272Q75 333 132 340L219 341L225 297L152 293"/>
+<path fill="#f6bc96" d="M219 309Q254 294 293 329L219 332Z"/>
+<path fill="none" d="M237 310q12 0 21 9m-29-3q12 0 18 8"/></g><path fill="#888fae" d="M197 331H453V343H209Q197 343 197 331"/>
+<path fill="#e2e5f1" d="M254 331L284 224Q285 217 293 217H473Q480 217 478 225L450 331Z"/>
+<circle cx="369" cy="275" r="12" fill="#fff" stroke="none"/>
+</g></svg></div><div class="bubble"><small>Вера · служба поддержки</small>Уже путаю номера заявок. Можно я на десять минут отойду?</div></div><p>Билеты исправлены. В очереди ещё двадцать обращений, а Вера два часа отвечает без перерыва.</p><h3>Что вы скажете?</h3><details name="s7"><summary>А. Отдохни, конечно. Пусть очередь пока подождёт.</summary><div class="picked y"><strong>≈ Частично верно</strong><div>«Спасибо. Надеюсь, за это время новых писем будет немного.»</div></div><b>Пауза без подмены</b><p>Вы заметили усталость. Осталось решить, кто примет срочные обращения во время перерыва.</p><a href="#q8">Дальше →</a></details><details name="s7"><summary>Б. Сначала закрой всю очередь. Остальные ведь тоже устали.</summary><div class="picked r"><strong>× Неудачный ответ</strong><div>«Тогда буду отправлять один ответ всем подряд.»</div></div><b>Давление через сравнение</b><p>Усталость уже приводит к путанице. Требование ускориться повышает риск новых ошибок.</p><a href="#q8">Дальше →</a></details><details name="s7"><summary>В. Да, я возьму срочные письма. Вернёшься в 16:35, и мы вместе сверим спорные номера.</summary><div class="picked g"><strong>✓ Удачный ответ</strong><div>«Спасибо. Сейчас отмечу три заявки, которые нужно проверить.»</div></div><b>Подмена и ясный план</b><p>Вы договорились о перерыве, разделили работу и назначили проверку. Участники не останутся без ответа.</p><a href="#q8">Дальше →</a></details></section><section id="q8"><div class="tag">9 из 9 · 17:30</div><h1>Разбор после запуска</h1><div class="scene"><div class="portrait idle"><svg viewBox="60 0 370 370" style="--cycle:4.3s" aria-hidden="true">
+<path fill="#dbe9ff" d="M325 0H500V278H325z"/><circle fill="#fff5c3" cx="439" cy="73" r="44"/>
+<path fill="#96b3f6" d="M326 145h36v-41h39v78h38v-48h49V92h12v192H326"/>
+<path stroke="#eef5ff" stroke-width="10" d="M320 0v277m90-277v277M320 97h180M312 273h188"/>
+<g class="leaves" fill="#36715b"><path d="M46 295Q-32 240 3 170Q58 197 46 295"/><path d="M43 280Q24 160 91 136Q114 196 43 280"/><path fill="#549d76" d="M49 288Q59 210 119 219Q116 259 49 288"/></g>
+<path fill="#fff5da" d="M6 267h88l-9 68H16z"/>
+<rect x="73" y="221" width="207" height="139" rx="50" fill="#343960"/>
+<g stroke="#211f36" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g class="breath"><path fill="#242034" d="M121 197Q152 167 144 99C129 2 290-18 296 95Q293 173 322 203Q235 253 121 197Z"/>
+<path fill="#15866c" d="M84 350Q89 241 140 218L201 196H249Q340 204 363 350Z"/>
+<path fill="#ce805c" d="M193 149L254 156L250 204Q238 244 189 211Z"/>
+<path fill="#241f39" stroke="none" d="M194 154L253 168L251 202Q221 200 194 171"/>
+<g class="gesture"><g class="head"><path fill="#ce805c" d="M175 98Q182 36 243 45Q299 50 292 122L286 154Q279 193 244 190Q207 186 187 150C152 160 143 106 174 119Z"/>
+
+<path fill="#242034" d="M173 116Q141 56 196 32Q277 0 301 100Q269 96 244 58Q235 91 190 104L186 125Z"/>
+
+<path d="M167 130l9 6m77-21 6 22-9 2" fill="none"/>
+<path class="brows" fill="none" d="M206 99q10 -7 20 -4M266 95q10 -4 17 4"/><g fill="#f36451" stroke="none" opacity=".38"><ellipse cx="213" cy="139" rx="11" ry="5"/><ellipse cx="277" cy="137" rx="8" ry="4"/></g><g class="look"><g class="blink" fill="#211f36"><ellipse cx="222" cy="117" rx="3" ry="6"/><ellipse cx="275" cy="116" rx="3" ry="6"/></g></g>
+<path fill="none" d="M231 158Q248 158 262 155"/>
+<g fill="none"><circle cx="221" cy="118" r="19"/><circle cx="276" cy="117" r="18"/><path d="M240 116h18"/></g>
+<circle cx="175" cy="149" r="6" fill="#ffdb57"/>
+</g></g><path fill="none" d="M140 283l-4 38m43-111q45 62 87-1"/></g>
+
+<path fill="#f3c492" d="M-5 325H510V380H-5Z"/>
+<g class="hand"><path fill="#15866c" d="M104 272Q75 333 132 340L219 341L225 297L152 293"/>
+<path fill="#ce805c" d="M219 309Q254 294 293 329L219 332Z"/>
+<path fill="none" d="M237 310q12 0 21 9m-29-3q12 0 18 8"/></g><path fill="#888fae" d="M197 331H453V343H209Q197 343 197 331"/>
+<path fill="#e2e5f1" d="M254 331L284 224Q285 217 293 217H473Q480 217 478 225L450 331Z"/>
+<circle cx="369" cy="275" r="12" fill="#fff" stroke="none"/>
+</g></svg></div><div class="bubble"><small>Маша · разработчик</small>Я нашла причину дублей. Мы пропустили проверку двух одновременных заявок.</div></div><p>Сбой устранён, билеты перевыпущены. Завтра команда откроет регистрацию на мастер-классы.</p><h3>Что вы скажете?</h3><details name="s8"><summary>А. Спасибо, что нашла причину. Добавишь такую проверку к завтрашнему запуску? Я выделю время на тест.</summary><div class="picked g"><strong>✓ Удачный ответ</strong><div>«Да, включу её в список и покажу результат до открытия.»</div></div><b>Конкретное признание</b><p>Вы отметили вклад Маши и договорились, как избежать повторения ошибки. Для проверки есть время.</p><a href="#q9">Итоги →</a></details><details name="s8"><summary>Б. Все молодцы! Закрыли тему, завтра просто будем внимательнее.</summary><div class="picked y"><strong>≈ Частично верно</strong><div>«Хорошо. Значит, завтра запускаем как обычно?»</div></div><b>Общая похвала</b><p>Команда услышала благодарность, но не договорилась, что изменится перед следующим запуском.</p><a href="#q9">Итоги →</a></details><details name="s8"><summary>В. Завтра лично отвечаешь за каждый дубль. Чтобы такого больше не было.</summary><div class="picked r"><strong>× Неудачный ответ</strong><div>«Поняла. Без твоего разрешения форму не открою.»</div></div><b>Страх ответственности</b><p>Вы назвали виноватого, но не способ проверки. Теперь Маша ждёт вашего решения.</p><a href="#q9">Итоги →</a></details></section><section id="q9"><h1>Итоги дня</h1><p>15–18 баллов — вы умеете сочетать поддержку и ясные требования.</p><p>9–14 — попробуйте уточнять приоритеты и договариваться о проверке.</p><p>0–8 — пройдите ещё раз и сравните реакции на разные фразы.</p><a href="#q0">Пройти ещё раз</a></section></div></main>
+<footer><span>Язык мотивации и язык приказа</span><button onclick="resetBox.showModal()">↺ Сначала</button></footer>
+<dialog id="rules"><h2>Вы руководите командой</h2><p>До вечера нужно запустить регистрацию на студенческий форум. Выберите ответ в каждом из девяти разговоров. Можно нажимать клавиши 1, 2 и 3.</p><p>Доверие показывает, готовы ли коллеги говорить о проблемах. Результат — насколько команда близка к цели. Стартуйте с 50 баллами по каждой шкале. Цель — набрать по 80 из 100.</p><p>Зелёный цвет означает удачный ответ, жёлтый — частично верный, красный — неудачный. После ответа увидите реакцию и сможете попробовать другую фразу. Учитывается последняя попытка. Баллы условные.</p><button class="primary" onclick="rules.close()">Понятно</button></dialog>
+<dialog id="resetBox"><h2>Начать день заново?</h2><p>Текущие ответы сбросятся.</p><div class="actions"><button class="primary" onclick="resetBox.close();start()">Начать заново</button><button onclick="resetBox.close()">Отмена</button></div></dialog>
+<script>
+const data=[
+['09:00','Лена · дизайнер','Срок под угрозой','К полудню нужна афиша форума. До публикации осталось три часа.','Мне ещё два макета доделывать. Боюсь, к двенадцати афишу не успею.',
+['Афиша нужна к двенадцати. Как распределишь время, решай сама.','Ладно. Попробую делать всё сразу.',-5,3,'Приказ без приоритетов','Срок понятен, но три задачи по-прежнему конкурируют. Лена может решить, что о перегрузке лучше молчать.'],
+['Афиша нужна для старта регистрации. Остальное перенесём на завтра. Покажешь черновик в одиннадцать?','Тогда успеваю! К одиннадцати покажу два варианта.',9,9,'Ясный приоритет','Вы объяснили цель, убрали конфликт задач и предложили время для проверки. У Лены остался выбор, как сделать афишу.'],
+['Ты всегда нас выручаешь. Постарайся, пожалуйста, успеть со всеми тремя.','Спасибо… Видимо, опять придётся без перерыва.',-3,-5,'Давление через похвалу','Добрые слова не освободили время. Теперь признаться в нехватке сил ещё труднее.']],
+['10:15','Илья · координатор','Ошибка в письме','В приглашении для ста участников указан неверный адрес. До второй рассылки десять минут.','Это я взял адрес из старого списка. Что теперь делать?',
+['Останови рассылку. Сверим адрес с бронью, потом отправь исправление первой группе. Спасибо, что сразу сказал.','Остановил. Уже сверяю с подтверждением брони.',8,10,'Прямое поручение','Короткая команда остановила ошибку. Благодарность за честность помогает быстрее узнавать о проблемах.'],
+['Исправь всё за десять минут. На планёрке расскажешь всем, как так получилось.','Исправлю. Надеюсь, никто больше не заметил.',-9,3,'Угроза публичного разбора','Илья услышал срок и угрозу. Порядок действий остался неясным, а следующую ошибку он может скрыть.'],
+['Не переживай, я сам разошлю исправления. Иди пока отдыхай.','Хорошо. А вторую рассылку оставлять?',2,-6,'Ответственность забрал руководитель','Поддержка снижает тревогу, но автоматическая отправка продолжается. Сначала остановите её.']],
+['11:30','Лена · дизайнер','Спор о макете','На телефоне дата форума почти не видна. Через полчаса афиша должна быть на сайте.','Я бы оставила как есть. Если увеличить дату, придётся убрать иллюстрацию.',
+['Давай оставим. Ты дизайнер, тебе виднее.','Хорошо, выгружаю. Дату можно будет поискать на сайте.',3,-7,'Уступка без проверки','Вы доверились специалисту, но оставили проблему читателя без решения.'],
+['Убери иллюстрацию и сделай дату вдвое крупнее. Не будем спорить.','Как скажешь. Другой вариант тогда показывать не буду.',-6,5,'Готовое решение','Дата станет заметнее, но вы закрыли обсуждение, хотя время для короткой проверки ещё есть.'],
+['Важно, чтобы дату сразу видели с телефона. Как это сделать? Проверим вариант через десять минут.','Сдвину рисунок и вынесу дату на цветную плашку. Давай проверим!',9,8,'Свобода в рамках задачи','Вы задали проверяемый критерий и срок. Способ решения остался за дизайнером.']],
+['13:20','Илья · координатор','Две срочные задачи','Партнёры ждут подтверждения до 14:00. Список волонтёров понадобится только вечером.','Я уже час собираю список. Теперь ещё и партнёры звонят. За что браться?',
+['Обе задачи важны. Буду ждать отчёт каждые пятнадцать минут.','Тогда сейчас сяду писать первый отчёт.',-7,-4,'Избыточный контроль','Частые отчёты отнимают время. Вы так и не сказали, какая задача важнее.'],
+['Сначала подтверди участие партнёров до двух, иначе потеряем зал. Список нужен к пяти. Что может помешать?','Нужен номер администратора. Если пришлёшь сейчас, всё успею.',8,9,'Приоритет и помощь','Причина срока понятна. Вопрос о препятствиях помог вовремя обнаружить, чего не хватает для работы.'],
+['Сам выбери, с чего начать. Я доверяю твоему опыту.','Сначала закончу список, чтобы больше к нему не возвращаться.',4,-8,'Не хватает контекста','Для самостоятельного решения Илье нужно знать, что от ответа партнёрам зависит бронь зала.']],
+['15:40','Маша · разработчик','Сбой на сайте','Форма выдаёт один и тот же билет разным людям. Каждую минуту появляются новые заявки.','Вижу дубли. Я могу поискать причину, но на это уйдёт минут двадцать.',
+['Давай сначала обсудим с командой, стоит ли закрывать форму.','Соберу всех. Пока обсуждаем, заявки продолжают идти.',2,-10,'Обсуждение в момент сбоя','Пока команда выбирает решение, растёт число ошибочных билетов. Сначала ограничьте последствия.'],
+['У тебя пять минут, чтобы всё заработало. Иначе будешь сама объясняться с участниками.','Попробую быстро поправить код прямо сейчас.',-12,-6,'Угроза вместо плана','Страх подталкивает к спешке. Вы не обозначили, как остановить выдачу дублей.'],
+['Маша, сейчас приостанови регистрацию и подтверди в чате. Я предупрежу участников. Затем вместе проверим дубли.','Форму закрыла, написала в чат. Открываю журнал заявок.',7,10,'Уместный приказ','При продолжающемся сбое нужна короткая команда. Вы назвали действие, способ подтверждения и свою часть работы.']],
+['17:30','Маша · разработчик','Разбор после запуска','Сбой устранён, билеты перевыпущены. Завтра команда откроет регистрацию на мастер-классы.','Я нашла причину дублей. Мы пропустили проверку двух одновременных заявок.',
+['Спасибо, что нашла причину. Добавишь такую проверку к завтрашнему запуску? Я выделю время на тест.','Да, включу её в список и покажу результат до открытия.',10,8,'Конкретное признание','Вы отметили вклад Маши и договорились, как избежать повторения ошибки. Для проверки есть время.'],
+['Все молодцы! Закрыли тему, завтра просто будем внимательнее.','Хорошо. Значит, завтра запускаем как обычно?',3,-4,'Общая похвала','Команда услышала благодарность, но не договорилась, что изменится перед следующим запуском.'],
+['Завтра лично отвечаешь за каждый дубль. Чтобы такого больше не было.','Поняла. Без твоего разрешения форму не открою.',-9,-3,'Страх ответственности','Вы назвали виноватого, но не способ проверки. Теперь Маша ждёт вашего решения.']]
+];
+
+data.splice(2,0,['10:50','Соня · редактор','Идея новичка','До публикации программы есть полчаса. Соня впервые отвечает за текст на сайте.','Я бы заменила названия секций вопросами. Так проще выбрать. Можно попробовать?',
+['Сейчас не время экспериментировать. Делай по шаблону и не отвлекай меня.','Хорошо. Оставлю старые заголовки.',-7,-3,'Инициатива осталась без ответа','Отказ без объяснения может отбить желание предлагать идеи. Времени достаточно для небольшой пробы.'],
+['Попробуй на одной секции. Через десять минут сравним, где понятнее тема выступления.','Сделаю два варианта и покажу их волонтёрам.',8,8,'Проверка идеи','Вы дали Соне возможность проявить инициативу и договорились, как оценить результат до публикации.'],
+['Мне нравится! Перепиши всю программу, а я посмотрю перед публикацией.','Постараюсь. Если не подойдёт, вернуть всё уже не успею.',4,-4,'Поддержка без проверки','Вы поддержали идею. Проба на одной секции оставила бы время на исправления.']])
+data.splice(5,0,['14:10','Тимур · волонтёр','Первый звонок','Тимуру нужно уточнить время приезда трёх спикеров до 15:00. Он впервые звонит от имени команды.','Боюсь растеряться, если спросят про дорогу. Может, кто-то другой позвонит?',
+['Давай разыграем первый звонок. Я дам схему проезда, а потом ты свяжешься со всеми тремя до трёх.','Давай! Я начну с приветствия, а ты спроси про метро.',9,8,'Репетиция и поддержка','Вы помогли отработать сложный момент. Тимур знает, что делать дальше, и сам отвечает за звонки.'],
+['Хорошо, я позвоню сам. В следующий раз попробуешь.','Спасибо. Можно тогда хотя бы послушать?',3,-3,'Разовая помощь','Сейчас звонки состоятся, но Тимур не потренируется. Можно провести первый разговор вместе.'],
+['Тут даже школьник справится. Жду от тебя три ответа к трём.','Понял. Напишу им в чат, вдруг успеют ответить.',-8,-5,'Сравнение усиливает страх','Срок понятен, но насмешка заставила Тимура избегать звонка. Предложите короткую репетицию.']])
+data.splice(7,0,['16:25','Вера · служба поддержки','Разговор после сбоя','Билеты исправлены. В очереди ещё двадцать обращений, а Вера два часа отвечает без перерыва.','Уже путаю номера заявок. Можно я на десять минут отойду?',
+['Отдохни, конечно. Пусть очередь пока подождёт.','Спасибо. Надеюсь, за это время новых писем будет немного.',4,-3,'Пауза без подмены','Вы заметили усталость. Осталось решить, кто примет срочные обращения во время перерыва.'],
+['Сначала закрой всю очередь. Остальные ведь тоже устали.','Тогда буду отправлять один ответ всем подряд.',-9,-6,'Давление через сравнение','Усталость уже приводит к путанице. Требование ускориться повышает риск новых ошибок.'],
+['Да, я возьму срочные письма. Вернёшься в 16:35, и мы вместе сверим спорные номера.','Спасибо. Сейчас отмечу три заявки, которые нужно проверить.',9,9,'Подмена и ясный план','Вы договорились о перерыве, разделили работу и назначили проверку. Участники не останутся без ответа.']])
+const cast=[0,1,3,0,1,4,2,5,2]
+const grades=['ygr','gry','rgy','yrg','rgy','gyr','yrg','yrg','gyr']
+const labels={g:'✓ Удачный ответ',y:'≈ Частично верно',r:'× Неудачный ответ'}
+function mark(i,k,a){let code=grades[i][k];return '<div class="picked '+code+'"><strong>'+labels[code]+'</strong><div><b>'+'АБВ'[k]+'. </b>'+a[0]+'</div></div>'}
+function art(person,mood){
+let guy=person===1||person===4, hair=['#22213d','#572e28','#242034','#9c3923','#262033','#eabe66'][person],shirt=['#ff713e','#3951de','#15866c','#9849c1','#eaa52e','#bd3d67'][person],skin=['#ffbb8e','#ffc69e','#ce805c','#ffd0b4','#b87752','#f6bc96'][person];
+return `<div class="portrait ${mood>0?"yes":mood<0?"no":"idle"}"><svg viewBox="60 0 370 370" style="--cycle:${3.5+person*.4}s" aria-hidden="true">
+<path fill="#dbe9ff" d="M325 0H500V278H325z"/><circle fill="#fff5c3" cx="439" cy="73" r="44"/>
+<path fill="#96b3f6" d="M326 145h36v-41h39v78h38v-48h49V92h12v192H326"/>
+<path stroke="#eef5ff" stroke-width="10" d="M320 0v277m90-277v277M320 97h180M312 273h188"/>
+<g class="leaves" fill="#36715b"><path d="M46 295Q-32 240 3 170Q58 197 46 295"/><path d="M43 280Q24 160 91 136Q114 196 43 280"/><path fill="#549d76" d="M49 288Q59 210 119 219Q116 259 49 288"/></g>
+<path fill="#fff5da" d="M6 267h88l-9 68H16z"/>
+<rect x="73" y="221" width="207" height="139" rx="50" fill="#343960"/>
+<g stroke="#211f36" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g class="breath">${guy?'':`<path fill="${hair}" d="M121 197Q152 167 144 99C129 2 290-18 296 95Q293 173 322 203Q235 253 121 197Z"/>`}
+<path fill="${shirt}" d="M84 350Q89 241 140 218L201 196H249Q340 204 363 350Z"/>
+<path fill="${skin}" d="M193 149L254 156L250 204Q238 244 189 211Z"/>
+<path fill="#241f39" stroke="none" d="M194 154L253 168L251 202Q221 200 194 171"/>
+<g class="gesture"><g class="head"><path fill="${skin}" d="M175 98Q182 36 243 45Q299 50 292 122L286 154Q279 193 244 190Q207 186 187 150C152 160 143 106 174 119Z"/>
+${person===3?'<circle cx="165" cy="50" r="36" fill="#9c3923"/><path d="M152 80Q166 56 195 59" stroke="#f8c440" stroke-width="9"/>':''}
+<path fill="${hair}" d="${person===4?'M175 119Q134 95 153 68Q134 40 170 39Q178 5 210 23Q238 1 257 26Q296 12 297 46Q332 61 296 87Q280 92 267 77Q244 92 224 76Q205 91 188 85L185 124Z':person===5?'M173 116Q141 55 193 35Q285 0 302 96L275 88L263 63L263 88L202 90L188 125Z':guy?'M175 119Q127 82 164 55Q157 20 195 31Q232 2 251 27Q321 18 296 81L283 73Q254 90 200 77L187 122Z':'M173 116Q141 56 196 32Q277 0 301 100Q269 96 244 58Q235 91 190 104L186 125Z'}"/>
+${person===3?'<path d="M205 139h1m8 4h1m7-5h1m49 2h1m5-4h1" stroke="#ad5938" stroke-width="4"/>':person===4?'<g fill="#4a487b"><path d="M151 115C127 8 299 -24 311 110L301 111C289 0 139 33 164 113Z"/><rect x="144" y="99" rx="13" width="36" height="55"/></g>':person===5?'<path d="M168 125V96C165 15 298 6 300 106" stroke="#44375d" fill="none" stroke-width="8"/><rect x="150" y="105" width="30" height="46" rx="13" fill="#544971"/><path d="M162 142Q166 177 218 168" fill="none"/><rect x="207" y="162" width="18" height="10" rx="5"/>':''}
+<path d="M167 130l9 6m77-21 6 22-9 2" fill="none"/>
+<path class="brows" fill="none" d="${mood<0?"M207 103l18 -9M267 94l15 9":"M206 99q10 -7 20 -4M266 95q10 -4 17 4"}"/><g fill="#f36451" stroke="none" opacity=".38"><ellipse cx="213" cy="139" rx="11" ry="5"/><ellipse cx="277" cy="137" rx="8" ry="4"/></g><g class="look"><g class="blink" fill="#211f36"><ellipse cx="222" cy="117" rx="3" ry="6"/><ellipse cx="275" cy="116" rx="3" ry="6"/></g></g>
+<path fill="none" d="M231 158Q248 ${mood>0?182:mood<0?141:158} 262 155"/>
+${person===2?'<g fill="none"><circle cx="221" cy="118" r="19"/><circle cx="276" cy="117" r="18"/><path d="M240 116h18"/></g>':''}
+${guy?'':'<circle cx="175" cy="149" r="6" fill="#ffdb57"/>'}
+</g></g><path fill="none" d="M140 283l-4 38m43-111q45 62 87-1"/></g>
+${mood>0?'<g class="spark" fill="#ffe268" stroke-width="2"><path d="M335 62l6 18 15 6-15 5-6 19-6-19-15-5 15-6Z"/><path d="M368 113l4 10 10 4-10 4-4 11-4-11-10-4 10-4Z"/></g>':''}
+<path fill="#f3c492" d="M-5 325H510V380H-5Z"/>
+<g class="hand"><path fill="${shirt}" d="M104 272Q75 333 132 340L219 341L225 297L152 293"/>
+<path fill="${skin}" d="M219 309Q254 294 293 329L219 332Z"/>
+<path fill="none" d="M237 310q12 0 21 9m-29-3q12 0 18 8"/></g><path fill="#888fae" d="M197 331H453V343H209Q197 343 197 331"/>
+<path fill="#e2e5f1" d="M254 331L284 224Q285 217 293 217H473Q480 217 478 225L450 331Z"/>
+<circle cx="369" cy="275" r="12" fill="#fff" stroke="none"/>
+</g></svg></div>`}
+let historyList=[],selected=null;
+const clamp=n=>Math.min(100,Math.max(0,n)),sign=n=>n>0?'+'+n:n;
+function start(){historyList=[];selected=null;render()}
+function pick(k){if(selected!==null||historyList.length===data.length)return;selected=k;render()}
+function next(){historyList.push(selected);selected=null;render()}
+function render(){
+let i=historyList.length,d=data[i],a=selected===null?null:d[5+selected],scores=[50,50];
+historyList.concat(a?[selected]:[]).forEach((k,j)=>scores=scores.map((v,l)=>clamp(v+data[j][5+k][2+l])));
+let [t,r]=scores;
+game.innerHTML=`<div class="row"><div class="meta">${d?'Ситуация '+(i+1)+' из '+data.length:'Итоги дня'}<div class="steps">${data.map((_,j)=>'<i class="'+(j<=i?'on':'')+'"></i>').join('')}</div></div><div class="stats"><div class="stat"><span style="color:#e85149;font-size:21px">♥</span> Доверие <b>${t}</b></div><div class="stat"><span style="color:#334ff5;font-size:22px">◎</span> Результат <b>${r}</b></div></div></div>`;
+if(!d){
+game.innerHTML+=`<section class="result enter"><div class="tag">18:00 · Цель — 80 по каждой шкале</div><h1>${t>=80?r>=80?'Команда справилась вместе':'Доверие есть. Нужен план':r>=80?'Задача решена ценой доверия':'Команде нужна опора'}</h1><p>${t>=80?'Коллеги готовы сообщать о трудностях.':'Чтобы коллеги не скрывали ошибки, поблагодарите за сигнал и обсудите решение без угроз.'} ${r>=80?'Вы умеете обозначать приоритеты и сроки.':'Чаще уточняйте, что сделать сначала, к какому сроку и как проверить результат.'}</p><div class="note"><b>Обсудите в классе</b><br>Почему фраза «Приостанови регистрацию» помогает, а «Чтобы такого больше не было» мешает? Попробуйте дать поручение своими словами.</div><h3>Разбор ваших решений</h3>${historyList.map((k,j)=>{let x=data[j],y=x[5+k],best=x.slice(5).find(b=>b[2]>=7);return `<details><summary>${j+1}. ${x[2]} · ${y[4]}</summary>${mark(j,k,y)}${y[5]}${y===best?'':'<p><b>Попробуйте так</b><br>'+best[0]+'</p>'}</details>`}).join('')}<button class="primary" onclick="start()">Пройти ещё раз ↻</button></section>`
+}else{
+game.innerHTML+=`<div class="grid enter"><div class="scene"><div class="bubble ${cast[i]===1?"ilya":""}"><small>${d[1]}</small><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="speech">${a?a[1]:d[4]}</span></div>${art(cast[i],a?({g:1,y:0,r:-1})[grades[i][selected]]:0)}</div><section class="copy"><div class="tag">${d[0]} &nbsp; / &nbsp; ${a?'Реакция команды':'Вы — руководитель'}</div><h1>${a?a[4]:d[2]}</h1>${a?`${mark(i,selected,a)}<div class="note"><div class="row">${['Доверие','Результат'].map((s,j)=>'<b class="'+(a[j+2]>0?'good':'bad')+'">'+s+' '+sign(a[j+2])+'</b>').join('')}</div><p>${a[5]}</p></div><div class="actions"><button class="primary" onclick="next()">${i===data.length-1?'Итоги дня':'Дальше'} →</button><button onclick="selected=null;render()">↺ Ответить иначе</button></div>`:`<p>${d[3]}</p><h3>Что вы скажете?</h3>${d.slice(5).map((b,j)=>`<button class="choice" onclick="pick(${j})"><span class="letter">${'АБВ'[j]}</span>${b[0]}</button>`).join('')}`}</section></div>`
+}
+window.scrollTo(0,0)}
+document.addEventListener('keydown',e=>{if(!document.querySelector('dialog[open]')&&!e.repeat&&['1','2','3'].includes(e.key))pick(+e.key-1)});start();document.body.classList.add("live")
+</script></html>
